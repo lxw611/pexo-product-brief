@@ -1,0 +1,47 @@
+[Script Info]
+Title: Pexo Launch Film 中文翻译字幕
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+PlayResX: 1920
+PlayResY: 1080
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial Unicode MS,46,&H00FFFFFF,&H000000FF,&H00101010,&H90000000,0,0,0,0,100,100,0.5,0,1,2.4,1.2,2,70,70,160,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.32,Default,,0,0,0,,现在，做视频也可以像 Vibe Coding 那样。
+Dialogue: 0,0:00:02.58,0:00:06.38,Default,,0,0,0,,认识 Pexo：一个像创作搭档一样\N工作的 AI 视频助手。
+Dialogue: 0,0:00:06.62,0:00:07.58,Default,,0,0,0,,告诉它你想做什么。
+Dialogue: 0,0:00:07.86,0:00:09.16,Default,,0,0,0,,Pexo 负责制作。
+Dialogue: 0,0:00:09.40,0:00:10.95,Default,,0,0,0,,从你的网站、素材开始，
+Dialogue: 0,0:00:11.00,0:00:12.76,Default,,0,0,0,,甚至一个还没成形的想法也行。
+Dialogue: 0,0:00:13.04,0:00:14.70,Default,,0,0,0,,Pexo 理解你的业务，
+Dialogue: 0,0:00:14.72,0:00:17.04,Default,,0,0,0,,确定创意方向，把它变成计划。
+Dialogue: 0,0:00:17.22,0:00:19.40,Default,,0,0,0,,它记得你的品牌语气、偏好和决定，
+Dialogue: 0,0:00:19.48,0:00:21.50,Default,,0,0,0,,所以你不必每次都从头开始。
+Dialogue: 0,0:00:21.68,0:00:23.32,Default,,0,0,0,,想改一个场景？说一声就行。
+Dialogue: 0,0:00:23.52,0:00:25.36,Default,,0,0,0,,想把故事延长？直接继续。
+Dialogue: 0,0:00:25.52,0:00:27.56,Default,,0,0,0,,觉得哪里不对？不用回到时间线。
+Dialogue: 0,0:00:27.84,0:00:29.84,Default,,0,0,0,,圈出要改的地方，再留一条评论。
+Dialogue: 0,0:00:30.00,0:00:33.34,Default,,0,0,0,,像视频版的 Google Docs，\N不用会剪辑，也能改片。
+Dialogue: 0,0:00:33.70,0:00:35.18,Default,,0,0,0,,Pexo 不只是生成一个片段。
+Dialogue: 0,0:00:35.52,0:00:38.20,Default,,0,0,0,,它会做出完整视频：剪辑、旁白、
+Dialogue: 0,0:00:38.20,0:00:40.60,Default,,0,0,0,,动效、字幕、音乐和节奏，
+Dialogue: 0,0:00:40.60,0:00:42.64,Default,,0,0,0,,直到最终交付。
+Dialogue: 0,0:00:42.94,0:00:45.40,Default,,0,0,0,,不管你是发布产品、卖东西、
+Dialogue: 0,0:00:45.40,0:00:47.52,Default,,0,0,0,,解释一个想法，还是讲故事，
+Dialogue: 0,0:00:47.70,0:00:50.00,Default,,0,0,0,,你只需要专注在要表达什么。
+Dialogue: 0,0:00:50.18,0:00:51.96,Default,,0,0,0,,怎么制作，交给 Pexo。
+Dialogue: 0,0:00:52.10,0:00:55.10,Default,,0,0,0,,想知道那是什么样子？\N你正在看的就是。
+Dialogue: 0,0:00:55.22,0:00:57.75,Default,,0,0,0,,这支视频里的画面、产品演示，
+Dialogue: 0,0:00:57.75,0:00:59.86,Default,,0,0,0,,还有旁白和每个场景。
+Dialogue: 0,0:01:00.00,0:01:00.60,Default,,0,0,0,,每次剪辑。
+Dialogue: 0,0:01:00.78,0:01:01.32,Default,,0,0,0,,还有我本人。
+Dialogue: 0,0:01:01.42,0:01:02.74,Default,,0,0,0,,全部由 Pexo 制作。
+Dialogue: 0,0:01:02.90,0:01:04.50,Default,,0,0,0,,Pexo 现在向所有人开放。
+Dialogue: 0,0:01:04.76,0:01:06.34,Default,,0,0,0,,你用 Vibe Coding 做出了产品，
+Dialogue: 0,0:01:06.46,0:01:10.00,Default,,0,0,0,,现在，用 Vibe Creating\N让世界看见它。

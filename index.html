@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pexo：从 Vibe Creating 到 AI 视频 Agent｜内部研究资料</title>
+  <meta name="description" content="一份以产品经理视角整理的 Pexo 简报：四个过程案例、修改体验、功能盘点、定价与当前边界。内部研究资料，资料截止 2026-12-21。">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#060910">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23060910'/%3E%3Cpath d='M19 14h15.5c8.3 0 13.5 4.2 13.5 10.9 0 7.1-5.7 11.6-14.6 11.6H27V50h-8V14Zm8 7v9.1h6.2c4.3 0 6.8-1.7 6.8-4.6 0-2.9-2.5-4.5-6.8-4.5H27Z' fill='%236aa8ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.pexo.ai">
+  <link rel="preconnect" href="https://cdn.launchscene.app">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/report.css">
+  <script src="assets/report.js" defer></script>
+</head>
+<body class="rp-body" id="top">
+  <a class="skip-link" href="#prologue">跳到正文</a>
+
+  <header class="rp-header" id="rpHeader">
+    <div class="rp-header-inner">
+      <a class="rp-brand" href="#top" aria-label="Pexo 产品报告，回到顶部">
+        <span class="rp-brand-main">Pexo</span>
+        <span class="rp-brand-sub">Product Brief</span>
+      </a>
+      <div class="rp-header-meta">
+        <span class="rp-header-pill">内部研究资料</span>
+        <span class="rp-header-date">资料截止 2026.12.21</span>
+        <button class="rp-menu-btn" type="button" data-open-toc aria-haspopup="dialog">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          目录
+        </button>
+      </div>
+    </div>
+    <div class="rp-progress" aria-hidden="true"><i class="rp-progress-bar" id="rpProgress"></i></div>
+  </header>
+
+  <main>
+    <section class="rp-cover" id="cover" aria-labelledby="reportTitle">
+      <div class="rp-cover-media" aria-hidden="true">
+        <img src="assets/media/cover.jpg" alt="">
+      </div>
+      <div class="rp-cover-inner">
+        <div class="rp-cover-copy">
+          <p class="rp-cover-kicker">PEXO · AI VIDEO AGENT · PRODUCT BRIEF</p>
+          <h1 class="rp-cover-title" id="reportTitle">
+            <span class="rp-cover-line">Pexo：</span>
+            <span class="rp-cover-line is-serif">从 <em>Vibe Creating</em></span>
+            <span class="rp-cover-line">到 AI 视频 Agent</span>
+          </h1>
+          <p class="rp-cover-sub">本报告从产品经理视角梳理 Pexo：上手门槛有多低、成片后修改是否方便、当前产品离稳定交付还有多远。依据包括四个过程案例、7 支成片、官方文档和第三方反馈。</p>
+          <div class="rp-cover-meta">
+            <span>内部研究资料</span>
+            <span>资料截止 2026-12-21</span>
+            <span>公开资料整理 · 无第一手实测</span>
+          </div>
+          <div class="rp-cover-meta">
+            <span>正文 <b data-char-count>约 8,300 字</b></span>
+            <span><b data-reading-time>约 19 分钟</b></span>
+            <span>4 个案例 · 7 支成片</span>
+          </div>
+          <div class="rp-cover-cta">
+            <a class="rp-btn rp-btn-primary" href="#prologue">开始阅读</a>
+            <button class="rp-btn rp-btn-ghost" type="button" data-open-toc>查看目录</button>
+          </div>
+        </div>
+      </div>
+      <p class="rp-cover-credit">封面：Pexo 官方发布片 0:34 静帧<br>来源：<a href="https://launchscene.app/v/pexo-ai-pexo-now-you-can-create-videos-the-way-you-vibe-code" target="_blank" rel="noopener noreferrer">Launchscene / Pexo</a></p>
+      <span class="rp-cover-scroll" aria-hidden="true">向下阅读</span>
+    </section>
+
+    <div class="rp-shell">
+      <aside class="rp-sidebar" aria-label="报告目录">
+        <p class="rp-sidebar-kicker">Contents / 2026.12</p>
+        <nav>
+          <p class="rp-toc-group">Prologue</p>
+          <a class="rp-toc-link" href="#prologue"><span class="rp-toc-num">00</span><span>产品速览：定位与阶段</span></a>
+
+          <p class="rp-toc-group">Part I / 案例复盘</p>
+          <a class="rp-toc-link" href="#ch1"><span class="rp-toc-num">01</span><span>产品定义与上手门槛</span></a>
+          <a class="rp-toc-link" href="#ch2"><span class="rp-toc-num">02</span><span>案例 A：Daybreak 香水广告</span></a>
+          <a class="rp-toc-link" href="#ch3"><span class="rp-toc-num">03</span><span>案例 B：精华液电商广告</span></a>
+          <a class="rp-toc-link" href="#ch4"><span class="rp-toc-num">04</span><span>视频案例 C：花生咖啡品牌片</span></a>
+          <a class="rp-toc-link" href="#ch5"><span class="rp-toc-num">05</span><span>视频案例 D：壁炉火光香水 TVC</span></a>
+          <a class="rp-toc-link" href="#ch6"><span class="rp-toc-num">06</span><span>修改体验：对话与批注</span></a>
+
+          <p class="rp-toc-group">Part II / 产品拆解</p>
+          <a class="rp-toc-link" href="#ch7"><span class="rp-toc-num">07</span><span>功能盘点与产品特点</span></a>
+          <a class="rp-toc-link" href="#ch8"><span class="rp-toc-num">08</span><span>公开反馈、定价与边界</span></a>
+          <a class="rp-toc-link" href="#ch9"><span class="rp-toc-num">09</span><span>ASR 与字幕</span></a>
+          <a class="rp-toc-link" href="#ch10"><span class="rp-toc-num">10</span><span>验证计划</span></a>
+
+          <p class="rp-toc-group">Appendix</p>
+          <a class="rp-toc-link" href="#gallery"><span class="rp-toc-num">G</span><span>成品参考：5 支样片</span></a>
+          <a class="rp-toc-link" href="#appendix"><span class="rp-toc-num">A</span><span>术语与来源</span></a>
+        </nav>
+        <p class="rp-sidebar-note">公开资料整理，未做第一手实测；不构成采购、投资或法律建议。<br>资料截至 2026-12-21。</p>
+      </aside>
+
+      <article class="rp-article" id="rpArticle">
+
+        <div class="rp-method">
+          <p class="rp-method-kicker">READING NOTE / 阅读说明</p>
+          <p class="rp-method-title">先给结论，再看依据。</p>
+          <div class="rp-method-grid">
+            <div>
+              <h3>报告范围</h3>
+              <p>四个过程案例（官方教程 1 条、第三方实测 3 条）、产品定义、修改体验、功能盘点、定价与边界。</p>
+            </div>
+            <div>
+              <h3>证据来源</h3>
+              <p>Pexo 官方教程与页面、花叔与 17gw 的早期实测、媒体采访和第三方评价。</p>
+            </div>
+            <div>
+              <h3>验证边界</h3>
+              <p>没有 Pexo 账号，也没有第一手测试；官方案例不等于独立评测。</p>
+            </div>
+            <div>
+              <h3>阅读顺序</h3>
+              <p>开篇看结论；第 2–6 章看案例与修改；第 7–10 章看功能、成本和验证计划。</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="rp-section" id="prologue" aria-labelledby="prologue-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">00</span>
+              <span class="rp-chapter-part">Prologue</span>
+            </div>
+            <div>
+              <p class="rp-kicker">PRODUCT SNAPSHOT</p>
+              <h2 class="rp-title" id="prologue-title">产品速览：<br>定位、进展与当前阶段</h2>
+              <p class="rp-deck">本报告围绕三个问题展开：Pexo 的上手门槛有多低、成片后修改是否方便、当前产品离稳定交付还有多远。依据是四个过程案例、7 支成片、官方文档和第三方反馈。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">Pexo 是一个面向视频内容任务的对话式 Agent。用户提供目标、素材和限制条件，系统完成脚本、镜头、配音、字幕和剪辑，输出成片。<a class="rp-cite" href="#src-2">[2]</a></p>
+
+          <div class="rp-callout is-plain">
+            <p class="rp-callout-label"><strong>一页结论</strong> / EXECUTIVE SUMMARY</p>
+            <p><strong>上手门槛：低。</strong>普通需求用自然语言描述即可；信息不足时，系统会先追问。</p>
+            <p><strong>修改体验：支持两种路径。</strong>对话修改和画面批注；主要重做被点名的部分，不是逐帧精修，而且会消耗积分。</p>
+            <p><strong>交付边界：有条件可用。</strong>能产出完整短片；产品、品牌和合规仍需人工验收。</p>
+          </div>
+
+          <h3 class="rp-subtitle">产品背景</h3>
+          <p>Pexo 由极致上下文开发，2025 年 9 月成立。创始人兼 CEO 廖谦此前负责 Vidu 产品，也曾在腾讯、字节跳动和剪映任职。<a class="rp-cite" href="#src-13">[13]</a><a class="rp-cite" href="#src-15">[15]</a> 产品于 2026 年 3 月内测，7 月面向海外开放。<a class="rp-cite" href="#src-16">[16]</a><a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <p>团队最初做的是固定流程版本，让用户逐步确认脚本和分镜。四个月后，他们将产品改为更开放的 Agent。团队在采访中的解释是：固定流程限制了模型规划、调用工具和自行判断的空间。<a class="rp-cite" href="#src-15">[15]</a></p>
+
+          <h3 class="rp-subtitle">当前进展</h3>
+          <div class="rp-stats" aria-label="Pexo 公开数据">
+            <div class="rp-stat">
+              <div class="rp-stat-value">#1</div>
+              <p class="rp-stat-label">Product Hunt 当日第一</p>
+              <p class="rp-stat-note">官方口径</p>
+            </div>
+            <div class="rp-stat">
+              <div class="rp-stat-value">1M+</div>
+              <p class="rp-stat-label">发布片在 X 上的观看</p>
+              <p class="rp-stat-note">Launchscene 统计 · 2026-11-09</p>
+            </div>
+            <div class="rp-stat">
+              <div class="rp-stat-value">≈1M</div>
+              <p class="rp-stat-label">用户数</p>
+              <p class="rp-stat-note">媒体转述公司披露 · 2026-10</p>
+            </div>
+            <div class="rp-stat">
+              <div class="rp-stat-value">80+</div>
+              <p class="rp-stat-label">有用户的国家和地区</p>
+              <p class="rp-stat-note">官方 About · 公司口径</p>
+            </div>
+            <div class="rp-stat">
+              <div class="rp-stat-value">$13M+</div>
+              <p class="rp-stat-label">累计融资</p>
+              <p class="rp-stat-note">官网 About</p>
+            </div>
+            <div class="rp-stat">
+              <div class="rp-stat-value">$1M+</div>
+              <p class="rp-stat-label">年化收入（ARR）</p>
+              <p class="rp-stat-note">媒体转述公司披露</p>
+            </div>
+          </div>
+          <p class="rp-small">以上数据来自 Pexo 官网或媒体转述的公司披露，未经独立审计；“用户数”未区分注册、活跃和付费。发布片观看量来自第三方页面。</p>
+
+          <h3 class="rp-subtitle">阶段判断</h3>
+          <p>公开信号表明，Pexo 已完成冷启动和初步商业化验证：有用户规模、海外传播、融资和收入。下一阶段的核心指标是首次可用率、单条成片所需的修改次数与积分，以及三个月留存，而不是功能数量。</p>
+
+          <p>下面先看四个案例，再看修改能力、产品功能、定价和验证建议。</p>
+        </section>
+
+        <div class="rp-part-banner" aria-label="第一部分">
+          <p class="rp-part-over">Part One / 案例复盘</p>
+          <h2 class="rp-part-title">先看产品，<br>再看四个案例</h2>
+          <p class="rp-part-copy">案例 A 来自 Pexo 官方教程，案例 B、D 来自 17gw 早期实测，案例 C 来自花叔的 Claude Code 实测。四条的公开证据完整度不同：A/B 有界面截图，C 有终端日志和成片，D 只有过程描述与成片截图。</p>
+        </div>
+
+        <section class="rp-section" id="ch1" aria-labelledby="ch1-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">01</span>
+              <span class="rp-chapter-part">Part I</span>
+            </div>
+            <div>
+              <p class="rp-kicker">PRODUCT DEFINITION &amp; ONBOARDING</p>
+              <h2 class="rp-title" id="ch1-title">产品定义<br>与上手门槛</h2>
+              <p class="rp-deck">Pexo 的定位是对话式视频 Agent。系统把规划、生成、组装和修改放在同一条任务里，交付的是一条成片，而非单个镜头。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">从用户操作看，路径只有三步：给出需求与素材、审片并提意见、导出成片。脚本、镜头、配音、字幕、剪辑和导出由系统在中间完成。</p>
+
+          <div class="rp-table-wrap">
+            <table class="rp-table">
+              <caption>表 1｜三类视频工具的分工</caption>
+              <thead>
+                <tr>
+                  <th>类型</th>
+                  <th>用户操作</th>
+                  <th>交付物</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>视频生成模型</td>
+                  <td>写提示词，逐个生成镜头</td>
+                  <td>若干镜头素材</td>
+                </tr>
+                <tr>
+                  <td>剪辑软件</td>
+                  <td>在时间线组织素材、配音、加字幕</td>
+                  <td>一个可编辑工程</td>
+                </tr>
+                <tr>
+                  <td>Pexo</td>
+                  <td>给出目标与素材，审片并修改</td>
+                  <td>一条可导出的成片</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="rp-subtitle">上手门槛：不要求专业提示词</h3>
+          <p>用户不需要先掌握模型名称、提示词格式、镜头术语或分镜表，也不需要设计一套专业对话脚本。入口是对话框，用户可以按日常表达说明需求。官方教程的经验是：一句自然的话，比堆一群关键词更好用。<a class="rp-cite" href="#src-28">[28]</a><a class="rp-cite" href="#src-30">[30]</a></p>
+
+          <div class="rp-callout is-plain">
+            <p class="rp-callout-label"><strong>可直接输入的示例</strong> / PLAIN-LANGUAGE REQUESTS</p>
+            <p>“给这瓶香水做一条 20 秒广告，暖一点，结尾出现品牌名。”</p>
+            <p>“用这个人物和这支精华液，做一条 20 秒 UGC，真实、像随手拍，中文口播。”</p>
+            <p>“把我的咖啡店做一条 15 秒宣传片，要有精品咖啡的感觉。”</p>
+          </div>
+
+          <p>这些输入没有镜头参数、模型选择或提示词结构。系统会先拆任务、补信息，再进入生成。官方实际案例中，Daybreak 的品类不明确，系统先追问“它是香水、饮料、还是蜡烛”，并索要产品图；第三方案例中，系统先确认视频风格、时长和分镜。<a class="rp-cite" href="#src-17">[17]</a><a class="rp-cite" href="#src-28">[28]</a></p>
+
+          <p>Pexo 把这种交互称为 Vibe Creating，含义是：用户用自然语言表达意图，在预览、确认和修改中推进，不需要直接操作时间线。<a class="rp-cite" href="#src-14">[14]</a></p>
+
+          <h3 class="rp-subtitle">标准处理链路</h3>
+          <div class="rp-diagram">
+            <p class="rp-diagram-label">一条视频任务的五个环节</p>
+            <div class="rp-flow">
+              <div class="rp-flow-item"><b>01</b><span>接收输入<br>文字、网址、图片、音频或脚本</span></div>
+              <div class="rp-flow-item"><b>02</b><span>规划<br>创意方向、脚本、分镜</span></div>
+              <div class="rp-flow-item"><b>03</b><span>生成<br>按场景选择模型</span></div>
+              <div class="rp-flow-item"><b>04</b><span>组装<br>配音、音乐、字幕、剪辑</span></div>
+              <div class="rp-flow-item"><b>05</b><span>交付与修改<br>审片、批注、导出</span></div>
+            </div>
+          </div>
+
+          <p>Pexo 不训练视频模型。它调用 Seedance、Kling、Nano Banana、ElevenLabs 等模型，由语言模型理解需求、安排步骤和调度工具。<a class="rp-cite" href="#src-1">[1]</a><a class="rp-cite" href="#src-6">[6]</a> 因此，产品价值主要落在任务理解、工具调度、质量检查和修改体验，而不是模型参数。</p>
+
+          <p>官方发布片《Hi, I'm Pexo》用 1 分 13 秒演示了一遍这个过程。以下版本已加中文字幕：中文位于原片英文小字幕上方，英文大字动效保留；时间点按钮可跳转到对应片段。</p>
+
+          <div class="rp-video-panel">
+            <div class="rp-video-frame">
+              <video id="launchVideo" controls playsinline preload="metadata" poster="assets/media/cover.jpg" aria-label="Pexo 官方发布片 Hi I'm Pexo，含中文字幕，1 分 13 秒">
+                <source src="assets/media/pexo-launch-zh.mp4" type="video/mp4">
+                你的浏览器不支持内嵌视频。<a href="https://launchscene.app/v/pexo-ai-pexo-now-you-can-create-videos-the-way-you-vibe-code">打开原视频页</a>。
+              </video>
+            </div>
+            <div class="rp-video-caption">
+              <div class="rp-video-caption-head">
+                <p class="rp-video-name">Hi, I'm Pexo.</p>
+                <p class="rp-video-sub">官方发布片<br>1:13 · 16:9 · 中文字幕</p>
+              </div>
+              <p>官方称整条片由 Pexo 制作。中文字幕由本报告根据英文原声翻译并压制；原版见来源链接。<a class="rp-cite" href="#src-11">[11]</a><a class="rp-cite" href="#src-12">[12]</a></p>
+            </div>
+            <div class="rp-timechips" aria-label="发布片章节">
+              <button class="rp-timechip" type="button" data-launch-time="9">0:09 一句话规划</button>
+              <button class="rp-timechip" type="button" data-launch-time="17">0:17 记忆与品牌</button>
+              <button class="rp-timechip" type="button" data-launch-time="25">0:25 用对话改片</button>
+              <button class="rp-timechip" type="button" data-launch-time="33">0:33 组装成片</button>
+              <button class="rp-timechip" type="button" data-launch-time="51">0:51 片尾</button>
+            </div>
+          </div>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>产品边界</strong> / USER RESPONSIBILITY</p>
+            <p>“不需要专业提示词”不等于输入可以完全模糊。用户仍需提供业务事实、素材来源、品牌规范和验收标准；系统负责执行与追问，最终判断权仍在用户。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch2" aria-labelledby="ch2-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">02</span>
+              <span class="rp-chapter-part">Part I</span>
+            </div>
+            <div>
+              <p class="rp-kicker">CASE A · OFFICIAL TUTORIAL</p>
+              <h2 class="rp-title" id="ch2-title">案例 A｜Daybreak 香水广告：<br>官方教程中的完整制作过程</h2>
+              <p class="rp-deck">这是 Pexo 官方编辑教程中的一条演练：品牌 Daybreak 为虚构，输入、追问、计划、生成和成片都有截图。案例按“输入—处理—输出—复盘”拆解。</p>
+            </div>
+          </div>
+
+          <div class="rp-tag-row">
+            <span class="rp-tag is-official">官方教程</span>
+            <span class="rp-tag is-official">品牌虚构</span>
+            <span class="rp-tag is-analysis">完整制作过程</span>
+          </div>
+
+          <h3 class="rp-subtitle">输入｜一条日常语言需求</h3>
+          <p>官方教程用一支 20 秒香水广告做演示。作者在输入框里写的是：</p>
+
+          <blockquote class="rp-quote">
+            <p>“Make a 20-second product ad video for my Daybreak. Warm and modern, soft natural morning light, clean background, upbeat acoustic music. End on the product with the brand name on screen.”</p>
+            <cite>Pexo 官方教程原始输入<a class="rp-cite" href="#src-29">[29]</a><a class="rp-cite" href="#src-30">[30]</a></cite>
+          </blockquote>
+
+          <p>需求包含五类信息：产品、时长、风格、音乐方向和结尾要求。没有模型选择、镜头参数或提示词格式。</p>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/daybreak-brief.webp" alt="Pexo 官方教程截图：用户在输入框输入 Daybreak 20 秒香水广告需求，并选择 Ads 方向。" loading="lazy">
+            </div>
+            <figcaption>图 1｜输入界面。需求是自然语言，视频方向从 Ads 入口进入。<a href="#src-29">[29]</a></figcaption>
+          </figure>
+
+          <h3 class="rp-subtitle">处理｜先追问，再生成</h3>
+          <p>系统读取创作指引后，先做规划和信息确认。它向用户追问：“Daybreak 是饮料、护肤品、保健品还是蜡烛？你有产品图片吗？”<a class="rp-cite" href="#src-28">[28]</a><a class="rp-cite" href="#src-29">[29]</a></p>
+
+          <p>用户回复“用这张图作为主视觉”，并上传香水瓶照片。随后系统把任务拆成三段视频，计划并行生成，再配乐、组装成片。</p>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/daybreak-ask.webp" alt="Pexo 官方教程截图：系统读取创作指引后先追问 Daybreak 的产品类别和是否有产品图，用户回复使用产品图作为主视觉。" loading="lazy">
+            </div>
+            <figcaption>图 2｜追问界面。品类和主视觉信息补齐后，任务才进入生成。</figcaption>
+          </figure>
+
+          <h3 class="rp-subtitle">输出｜20 秒竖屏成片</h3>
+          <p>系统输出 20 秒、9:16 的成片。画面包含三个节拍：清晨窗帘透光、手拿起香水瓶、镜头拉开到产品与 DAYBREAK 品牌名；配轻快木吉他，结尾有品牌落版。</p>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/daybreak-result.webp" alt="Pexo 官方教程截图：20 秒 9:16 香水广告成片。界面右侧显示并行生成三段视频、合成带音乐成片；顶部有 Mark what to fix 和 Good、Okay、Bad 反馈入口。" loading="lazy">
+            </div>
+            <figcaption>图 3｜成片界面。右侧可见“并行生成 3 段视频”和“合成带音乐成片”的执行记录；顶部提供 Mark what to fix 和 Good / Okay / Bad 反馈入口。<a href="#src-29">[29]</a></figcaption>
+          </figure>
+
+          <p>成片可作为 MP4 下载，文件名为 <code>daybreak_final.mp4</code>。如果继续修改，用户可以在同一任务里直接说出要调整的局部。<a class="rp-cite" href="#src-28">[28]</a> 同一作者的脚本转视频教程给过一个具体例子：第一版结尾 Logo 闪得太快，他说“让结尾 Logo 多停两秒，把音乐压低”，系统只重做了这两处。<a class="rp-cite" href="#src-30">[30]</a></p>
+
+          <p>修改的具体路径和证据在第 6 章展开。</p>
+
+
+          <div class="rp-table-wrap">
+            <table class="rp-table">
+              <caption>表 2｜Daybreak 案例的制作记录</caption>
+              <thead>
+                <tr><th>环节</th><th>记录</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>目标</td><td>20 秒香水产品广告；9:16；温暖现代；清晨柔光；干净背景；轻快木吉他；结尾出现品牌名。</td></tr>
+                <tr><td>初始输入</td><td>一段自然语言需求，选择 Ads 入口。未填写模型名、镜头参数或提示词模板。</td></tr>
+                <tr><td>信息补全</td><td>系统先读取创作指引、规划广告，再追问产品类别和主视觉；用户上传产品图并说明“用这张图作为主视觉”。</td></tr>
+                <tr><td>系统执行</td><td>拆成 3 段视频并发生成；加入轻快木吉他；组装成片。执行记录在项目面板可见。</td></tr>
+                <tr><td>首次输出</td><td> 20 秒、9:16 成片；三个视觉节拍为晨光窗帘、手拿香水瓶、镜头拉开到产品与品牌落版。</td></tr>
+                <tr><td>修改路径</td><td>Good / Okay / Bad 快速反馈；Mark what to fix；可按局部要求改片，例如品牌名多停两秒、把音乐压低。</td></tr>
+                <tr><td>交付</td><td>MP4，文件名 <code>daybreak_final.mp4</code>。</td></tr>
+                <tr><td>未公开</td><td>完整系统提示词、实际模型清单、失败与重试次数、项目积分消耗。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>复盘</strong> / WHAT THE CASE SHOWS</p>
+            <p><strong>能确认：</strong>用户视角下的流程完整——自然语言输入、系统追问、规划、生成、反馈、修改和导出；没有写专业提示词也能推进。</p>
+            <p><strong>不能确认：</strong>这是 Pexo 官方团队自行制作的教程，品牌和素材为演示设计，截图经过选择；后台完整提示词、每次模型调用、失败次数没有公开。它不能代表平均成功率，也不是独立评测。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch3" aria-labelledby="ch3-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">03</span>
+              <span class="rp-chapter-part">Part I</span>
+            </div>
+            <div>
+              <p class="rp-kicker">CASE B · THIRD-PARTY TEST</p>
+              <h2 class="rp-title" id="ch3-title">案例 B｜精华液电商广告：<br>两张图，从脚本改到满意</h2>
+              <p class="rp-deck">这是 17gw 在 2026 年 3 月内测期的第三方实测。作者用两张图做了一条 UGC 风格的精华液短视频，并保留了从输入到修改前后的全过程。</p>
+            </div>
+          </div>
+
+          <div class="rp-tag-row">
+            <span class="rp-tag is-third-party">第三方实测</span>
+            <span class="rp-tag is-user">内测版本</span>
+            <span class="rp-tag is-analysis">电商 UGC</span>
+            <span class="rp-tag is-analysis">完整制作过程</span>
+            <span class="rp-tag is-warning">原始成片未公开</span>
+          </div>
+
+          <p class="rp-lead">图片中的产品是资生堂红妍肌活精华液（SHISEIDO ULTIMUNE，常称“红腰子”）。这是作者使用真实商品图做的个人测试，不是品牌方广告或投放。<a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <div class="rp-video-panel">
+            <div class="rp-video-frame">
+              <video id="caseBRecap" controls playsinline preload="metadata" poster="assets/media/case-b-recap-poster.webp" aria-label="案例 B 过程回放：根据 17gw 原文截图整理，不是原始录屏，约 60 秒">
+                <source src="assets/media/case-b-recap.mp4" type="video/mp4">
+                你的浏览器不支持内嵌视频。<a href="https://17gw.com/thread-5054-1-17.html">打开 17gw 原文</a>。
+              </video>
+            </div>
+            <div class="rp-video-caption">
+              <div class="rp-video-caption-head">
+                <p class="rp-video-name">案例 B 过程回放</p>
+                <p class="rp-video-sub">1:00 · 16:9 · 合成旁白</p>
+              </div>
+              <p>17gw 原文只公开截图，没有提供可播放的原始成片或原始录屏。本视频由本报告按原文截图整理，用于展示制作过程，不是 Pexo 输出文件；如果你有原始视频，可直接替换这段回放。<a class="rp-cite" href="#src-17">[17]</a></p>
+            </div>
+          </div>
+
+          <h3 class="rp-subtitle">输入｜两张图，一句口语化需求</h3>
+          <p>作者给了一个人物头像和一张红色精华液图片，然后输入：</p>
+
+          <blockquote class="rp-quote">
+            <p>“用这个人物给这个精华液制作一段 UGC 视频，真实感随手拍的感觉，真实体验，中文口播口型同步。”</p>
+            <cite>17gw 实测中的输入<a class="rp-cite" href="#src-17">[17]</a></cite>
+          </blockquote>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/shiseido-input.webp" alt="Pexo 输入界面截图：用户输入用人物图和红色精华液图片制作一段 UGC 视频，真实随手拍，中文口播口型同步。" loading="lazy">
+            </div>
+            <figcaption>图 4｜输入界面。需求和人物、产品两张图都在同一个对话框里，没有分镜表、提示词格式或模型选择。</figcaption>
+          </figure>
+
+          <h3 class="rp-subtitle">处理｜先给脚本和分镜，确认后再生成</h3>
+          <p>作者在文章里说明：Pexo 会先询问视频风格、时长和分镜设计，用户可即时调整；只有确认后才开始生成。<a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <p>界面里的任务规划将视频定位为“UGC 真实体验分享、9:16 竖版、约 20 秒、随拍质感、中文口播+口型同步”。创意方向是女生在浴室或洗漱台前真实护肤，像朋友分享种草；脚本拆成 4 段，分别覆盖拿起产品、挤出精华、上脸涂抹和展示肤感。</p>
+
+          <p>其中第一段脚本写得很具体：5 秒内，女生拿起红腰子瓶子凑近镜头，开口说“这个资生堂红腰子最近真的用上瘾了”，镜头带随手拍晃动。</p>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/shiseido-plan.webp" alt="Pexo 项目界面截图：右侧是中文视频定位、创意方向和四段脚本规划，左侧是精华液 UGC 成片和带时间点的修改批注。" loading="lazy">
+            </div>
+            <figcaption>图 5｜项目界面。右侧为系统生成的中文任务规划与脚本；左侧成片上已有 00:19、00:23 两条修改批注，另见“Apply(1)”和 Mark what to fix 入口。<a href="#src-17">[17]</a></figcaption>
+          </figure>
+
+          <h3 class="rp-subtitle">输出｜竖屏 UGC 样片</h3>
+          <p>成片是 9:16 竖屏、UGC 随手拍风格：人物在洗漱台前手持红色精华瓶，中文口播，口型与语音同步。画面里的产品名称和外观来自作者提供的商品图。</p>
+
+          <figure class="rp-figure is-portrait">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/shiseido-final.webp" alt="Pexo 生成的精华液 UGC 成片画面：女性在洗漱台前手持红色资生堂精华瓶，对镜头口播。" loading="lazy">
+            </div>
+            <figcaption>图 6｜成片画面。产品为作者提供的真实商品图，画面为 AI 生成的 UGC 场景。</figcaption>
+          </figure>
+
+          <h3 class="rp-subtitle">修改｜用画面批注改清晰度和特写</h3>
+          <p>生成之后，作者没有重新开项目，而是在项目里选择了多个时间点，用画笔标出要改的区域并填写备注。其中一条是“精华液不够清晰”，另一条要求面部镜头更特写。应用修改后得到新版本。<a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <figure class="rp-figure is-portrait">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/shiseido-edit.webp" alt="17gw 第三方实测的改前改后对比：上一组对比面部特写更近，下一组对比精华液产品更清晰。" loading="lazy">
+            </div>
+            <figcaption>图 7｜原文中的改前 / 改后对比。上面两格是面部特写，下面两格是产品清晰度；两处修改都对应作者在画面上的标注。<a href="#src-17">[17]</a></figcaption>
+          </figure>
+
+
+          <div class="rp-table-wrap">
+            <table class="rp-table">
+              <caption>表 3｜精华液 UGC 案例的制作记录</caption>
+              <thead>
+                <tr><th>环节</th><th>记录</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>产品</td><td>资生堂红妍肌活精华液（SHISEIDO ULTIMUNE，常称“红腰子”）；图片为作者提供的真实商品图。</td></tr>
+                <tr><td>输入</td><td>1 张人物图、1 张产品图、1 句口语化 UGC 需求；指定 9:16、中文口播、口型同步；未指定模型。</td></tr>
+                <tr><td>生成前</td><td>系统询问视频风格、时长和分镜，用户可即时调整；确认后才开始生成。</td></tr>
+                <tr><td>脚本计划</td><td>4 段、每段不超过 10 秒、合计约 20 秒；场景为浴室/洗漱台；动作顺序为拿起产品、挤出精华、上脸涂抹、展示肤感。</td></tr>
+                <tr><td>成片界面</td><td>9:16、UGC 随手拍质感；项目时间线显示 00:30。计划写约 20 秒，界面成片为 30 秒，二者存在差异。</td></tr>
+                <tr><td>修改操作</td><td>选择多个时间点，用画笔圈选并写备注；示例包括 00:23“精华液不够清晰”，以及要求面部镜头更特写；点击 Apply(1) 应用。</td></tr>
+                <tr><td>修改结果</td><td>文中前后对比：面部镜头更近，精华瓶在画面中更清晰。</td></tr>
+                <tr><td>来源与边界</td><td>17gw 第三方实测，2026-03 内测版；个人测试，不是品牌官方广告；未公开完整系统提示词、模型清单、积分消耗和可播放原始成片。</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>复盘</strong> / WHAT THE CASE SHOWS</p>
+            <p><strong>能确认：</strong>第三方用户用真实商品图和日常语言，走过“输入—系统规划—确认—生成—带时间点的画面批注—修改”的链路；修改前后的差异可以在截图中对照。</p>
+            <p><strong>不能确认：</strong>这是 2026 年 3 月的早期内测版本、单个用户的测试；品牌商品图和人物素材的使用边界、品牌授权和广告披露，需要按实际投放渠道另行确认。它不代表今天版本的平均质量，也不是品牌官方投放。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch4" aria-labelledby="ch4-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">04</span>
+              <span class="rp-chapter-part">Part I</span>
+            </div>
+            <div>
+              <p class="rp-kicker">CASE C · THIRD-PARTY TEST / CLAUDE CODE</p>
+              <h2 class="rp-title" id="ch4-title">案例 C｜花生咖啡：<br>一句话、四张照片，15 秒品牌片</h2>
+              <p class="rp-deck">花叔在 Claude Code 里只说了一句话，让它调用 Pexo Skill 做一条 15 秒咖啡品牌片。原文给出了终端过程截图和最终 14.75 秒成片，也保留了项目创建失败、每日额度用完和复用旧项目这些真实卡点。</p>
+            </div>
+          </div>
+
+          <div class="rp-tag-row">
+            <span class="rp-tag is-third-party">第三方实测</span>
+            <span class="rp-tag is-user">Agent 终端</span>
+            <span class="rp-tag is-analysis">品牌宣传片</span>
+            <span class="rp-tag is-analysis">完整过程</span>
+            <span class="rp-tag is-official">含成片</span>
+          </div>
+
+          <div class="rp-video-panel">
+            <div class="rp-video-frame">
+              <video id="coffeeVideo" controls playsinline preload="metadata" poster="assets/media/coffee-poster.webp" aria-label="花生咖啡品牌片，由 Claude Code 调用 Pexo Skill 生成，14.75 秒，16:9，卡通风格">
+                <source src="assets/media/coffee-brand.mp4" type="video/mp4">
+                你的浏览器不支持内嵌视频。<a href="https://mp.weixin.qq.com/s/fDg3Th5VtpTa1vP1zbsKTw">打开公众号原文</a>。
+              </video>
+            </div>
+            <div class="rp-video-caption">
+              <div class="rp-video-caption-head">
+                <p class="rp-video-name">花生咖啡品牌片</p>
+                <p class="rp-video-sub">第三方实测<br>0:15 · 16:9 · 卡通风格</p>
+              </div>
+              <p>视频来自作者公众号原文，成片文件实际为 14.75 秒、1280×720、24fps。由 Claude Code 调用 Pexo Skill 生成，不是 Pexo 官方宣传片。<a class="rp-cite" href="#src-31">[31]</a></p>
+            </div>
+          </div>
+
+          <h3 class="rp-subtitle">输入｜一句话 + 四张照片</h3>
+
+          <blockquote class="rp-quote">
+            <p>“用Pexo skill为我的新品牌「花生咖啡」做一个15秒的宣传广告，要有精品咖啡的感觉，并且用上我的个人形象，整体用卡通的风格质感。”</p>
+            <cite>花叔在 Claude Code 里输入的原话。<a class="rp-cite" href="#src-16">[16]</a></cite>
+          </blockquote>
+
+          <p>作者没有写分镜、镜头表或模型参数。Claude Code 读完 4 张个人照片后，加载 Pexo Skill；在开始前又确认了画面比例和投放平台，作者回复“16:9，B站投放”。</p>
+
+          <h3 class="rp-subtitle">过程｜Agent 自己创建、提交、轮询和下载</h3>
+
+          <ul class="rp-fact-list">
+            <li><span><strong>建项目失败：</strong>第一次执行的脚本路径不存在；换正确路径后，遇到“每日项目创建数量已达上限”。</span></li>
+            <li><span><strong>复用旧项目：</strong>Claude Code 读取现有项目列表，询问能否复用“AI教学视频趣味卡通素材”这个已有项目；作者确认后继续。</span></li>
+            <li><span><strong>上传与提交：</strong>4 张照片全部上传成功，写入项目 brief；15 秒视频的预期制作时间被提示为 15–20 分钟。</span></li>
+            <li><span><strong>轮询与交付：</strong>Claude Code 每隔一段时间查询状态，最终下载到本地文件 <code>peanut_cafe_final_15s.mp4</code>，并回报三幕结构和规格。</span></li>
+          </ul>
+
+          <div class="rp-figure-row">
+            <figure class="rp-figure">
+              <div class="rp-figure-frame">
+                <img class="rp-zoom" src="assets/media/coffee-input.webp" alt="Claude Code 终端截图：输入花生咖啡品牌片需求，加载 Pexo Skill，遇到每日项目创建上限并询问是否复用闲置项目。" loading="lazy">
+              </div>
+              <figcaption>图 8｜终端过程：输入、加载 Skill、两次创建尝试、每日额度上限和复用项目确认。<a class="rp-cite" href="#src-16">[16]</a></figcaption>
+            </figure>
+            <figure class="rp-figure">
+              <div class="rp-figure-frame">
+                <img class="rp-zoom" src="assets/media/coffee-progress.webp" alt="Claude Code 终端截图：展示成片已下载、三幕结构、1280x720 24fps、14.75 秒规格和音乐风格。" loading="lazy">
+              </div>
+              <figcaption>图 9｜交付回报：成片下载路径、0–5s / 5–10s / 10–15s 三幕结构和成片规格。<a class="rp-cite" href="#src-16">[16]</a></figcaption>
+            </figure>
+          </div>
+
+          <h3 class="rp-subtitle">输出｜14.75 秒、三幕、卡通风格</h3>
+
+          <p>成片文件实际为 14.75 秒，目标写的是 15 秒；规格为 1280×720、24fps、卡通风格、含 BGM（深夜钢琴 + 轻吉他）。三幕结构是：0–5 秒深夜工作台混乱、创始人皱眉试喝；5–10 秒加入浓缩咖啡后眼睛亮了；10–15 秒天亮，看向杯子微笑。</p>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>复盘</strong> / WHAT THE CASE SHOWS</p>
+            <p><strong>能确认：</strong>Pexo 可以作为 Skill 被 Claude Code 调用。用户只给出一句话和照片，Claude Code 自己处理了建项目、上传、提交、失败恢复、轮询和下载；这比“打开网页手动操作”更接近 Agent 工作流。</p>
+            <p><strong>边界：</strong>这不是无人值守的自动化：复用旧项目、比例和平台都经过了人工确认；咖啡品牌是作者虚构的，资料来自早期内测的单次体验；输出 14.75 秒与目标 15 秒存在差异。它证明的是链路可行，不是稳定交付率。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch5" aria-labelledby="ch5-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">05</span>
+              <span class="rp-chapter-part">Part I</span>
+            </div>
+            <div>
+              <p class="rp-kicker">CASE D · THIRD-PARTY TEST / BRAND TVC</p>
+              <h2 class="rp-title" id="ch5-title">案例 D｜壁炉火光香水 TVC：<br>两张图，一支广告片</h2>
+              <p class="rp-deck">还是 17gw 的测试。作者只给 Pexo 一张人物图、一张香水图，并说了一句“做一支广告片”；Pexo 先给出视频基调、分镜、音乐和镜头逻辑，再生成成片。原文没有公开中间界面或可播放视频，只留下了成片截图。</p>
+            </div>
+          </div>
+
+          <div class="rp-tag-row">
+            <span class="rp-tag is-third-party">第三方实测</span>
+            <span class="rp-tag is-user">内测版本</span>
+            <span class="rp-tag is-analysis">品牌广告</span>
+            <span class="rp-tag is-warning">过程由原文描述</span>
+            <span class="rp-tag is-warning">成片仅截图</span>
+            <span class="rp-tag is-analysis">有过程回放</span>
+          </div>
+
+          <div class="rp-video-panel">
+            <div class="rp-video-frame">
+              <video id="caseDRecap" controls playsinline preload="metadata" poster="assets/media/case-d-recap-poster.webp" aria-label="案例 D 过程回放：根据 17gw 原文图片和文字整理，不是原始录屏，约 49 秒">
+                <source src="assets/media/case-d-recap.mp4" type="video/mp4">
+                你的浏览器不支持内嵌视频。<a href="https://17gw.com/thread-5054-1-17.html">打开 17gw 原文</a>。
+              </video>
+            </div>
+            <div class="rp-video-caption">
+              <div class="rp-video-caption-head">
+                <p class="rp-video-name">案例 D 过程回放</p>
+                <p class="rp-video-sub">0:49 · 16:9 · 合成旁白</p>
+              </div>
+              <p>17gw 原文没有公开中间界面或可播放视频。本视频由本报告按原文图片与文字整理，用于展示过程，不是原始录屏或 Pexo 输出文件。<a class="rp-cite" href="#src-17">[17]</a></p>
+            </div>
+          </div>
+
+          <h3 class="rp-subtitle">输入｜两张图 + 一句“做一支广告片”</h3>
+
+          <blockquote class="rp-quote">
+            <p>“我这里给了它一张人物图片和我随手拍的香水图片，我其实都没有给它很复杂的提示，就是非常简单的告诉它，做一支广告片。”</p>
+            <cite>17gw 实测中的输入描述。<a class="rp-cite" href="#src-17">[17]</a></cite>
+          </blockquote>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/perfume-input.webp" alt="17gw 测试输入：左边是 Maison Margiela Replica By the Fireplace 香水实拍图，右边是一张女性人物图。" loading="lazy">
+            </div>
+            <figcaption>图 10｜输入素材：一张人物图和一张香水实拍图，没有分镜表或镜头参数。<a class="rp-cite" href="#src-17">[17]</a></figcaption>
+          </figure>
+
+          <h3 class="rp-subtitle">过程｜Pexo 先策划基调、分镜、音乐和镜头逻辑</h3>
+
+          <p>原文对过程的描述是：Pexo 先给出视频基调、分镜、音乐和镜头逻辑；它识别出这款香水是“壁炉火光”香型，并据此选择相应的视觉元素；成片里人物动态处理得比较自然。不满意时，作者可以在飞书里继续对话修改，也可以回到 Pexo 网页端，在生成任务的完整记录里做更精细的调整。</p>
+
+          <p>这段过程没有 Pexo 的界面截图，也没有中间版本，属于第三方作者的文字描述；“壁炉火光”的识别和视觉元素选择是作者看到的成片结果，不是官方能力说明。</p>
+
+          <h3 class="rp-subtitle">成片｜只公开了最终画面</h3>
+
+          <figure class="rp-figure">
+            <div class="rp-figure-frame">
+              <img class="rp-zoom" src="assets/media/perfume-final.webp" alt="Pexo 生成的壁炉火光香水 TVC 成片截图：女性在壁炉火光氛围中闻香水。" loading="lazy">
+            </div>
+            <figcaption>图 11｜17gw 原文展示的成片截图。页面没有嵌入可播放的视频文件，因此无法核对实际运动、时长和转场。<a class="rp-cite" href="#src-17">[17]</a></figcaption>
+          </figure>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>复盘</strong> / WHAT THE CASE SHOWS</p>
+            <p><strong>能确认：</strong>品牌 TVC 也被纳入同一种对话式流程：从人物图、产品图和一个简单目标出发，Pexo 输出基调、分镜、音乐和镜头逻辑，并生成成片画面。</p>
+            <p><strong>不能确认：</strong>没有中间界面和视频文件，无法核对“先策划再生成”的具体步骤、修改次数、时长、镜头数量和稳定性。它是第三方早期测试，品牌素材与产品归属需要确认；不能当作官方投放，也不能用来证明“自然动态”或“识别准确率”。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch6" aria-labelledby="ch6-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">06</span>
+              <span class="rp-chapter-part">Part I</span>
+            </div>
+            <div>
+              <p class="rp-kicker">EDITABILITY</p>
+              <h2 class="rp-title" id="ch6-title">修改体验：<br>对话与画面批注</h2>
+              <p class="rp-deck">修改是 Pexo 相对“生成完就结束”的工具最明显的体验差异。用户不需要回到时间线，可以在同一个任务里继续改片。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">当前有两条修改路径：用自然语言说出改动，或在画面上圈出区域并写批注。产品目标是减少整条重做的返工，而不是把专业剪辑功能搬进对话。</p>
+
+          <h3 class="rp-subtitle">路径一｜对话修改</h3>
+          <p>官方脚本转视频教程里，作者对 Daybreak 第一版只提了两个改动：结尾品牌名多停两秒，把音乐压低。系统按要求重做了这两处，其他画面保持不动。<a class="rp-cite" href="#src-30">[30]</a></p>
+
+          <div class="rp-callout is-plain">
+            <p class="rp-callout-label"><strong>典型修改指令</strong> / CHANGE REQUESTS</p>
+            <p>“结尾品牌名多停两秒，音乐压低一点。”</p>
+            <p>“开头太长了，剪短一点。”</p>
+            <p>“把第三段换成暖一点的灯光。”</p>
+          </div>
+
+          <p>成片下方提供 Good / Okay / Bad 三个快速反馈；系统也会给出可点选的修改方向，例如加环境音、叠文字卡、调整冷暖、做成循环。<a class="rp-cite" href="#src-28">[28]</a> 官方教程建议一次只改一两处，便于确认每个改动的结果。</p>
+
+          <h3 class="rp-subtitle">路径二｜画面批注（Mark to Fix）</h3>
+          <p>用户暂停视频，在画面上选出问题区域，再留下带时间点的文字批注；系统按批注重做对应片段。案例 B 中，作者在 00:19、00:23 分别标记并修改了产品清晰度和面部特写。<a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <div class="rp-figure-row">
+            <figure class="rp-figure">
+              <div class="rp-figure-frame">
+                <img class="rp-zoom" src="assets/media/mark-to-fix.png" alt="Pexo Mark to Fix 界面截图：画面上用橙色圈出一组字幕，右侧 Comments 面板显示 00:03 和 00:17 两条修改意见。" loading="lazy">
+              </div>
+              <figcaption>图 12｜Mark to Fix 批注界面：画面圈选 + 带时间码的文字反馈。<a href="#src-13">[13]</a></figcaption>
+            </figure>
+            <figure class="rp-figure">
+              <div class="rp-figure-frame">
+                <img class="rp-zoom" src="assets/media/mug-edit.webp" alt="Pexo 官方编辑教程截图：5 秒马克杯旋转视频，右侧列出添加环境音、叠加文字卡、调整氛围、循环等修改方向，顶部有 Mark what to fix。" loading="lazy">
+              </div>
+              <figcaption>图 13｜官方编辑教程中的另一个项目。画面下方是时间线，右侧列出修改方向；顶部有 Mark what to fix。<a href="#src-28">[28]</a></figcaption>
+            </figure>
+          </div>
+
+          <h3 class="rp-subtitle">评估｜方便，但不是精确剪辑</h3>
+          <p><strong>优点：</strong>修改在同一个对话任务里完成，用户不需要学习时间线，也不需要重新描述整条视频；先看反馈按钮，再决定是否深改，操作成本较低。</p>
+
+          <p><strong>限制：</strong>Pexo 的“改”更接近重新生成或重做被点名的片段，不是剪映、Premiere 里的逐帧、逐像素修剪。灯光、音乐、节奏、字幕、结尾这类调整更可用；产品包装、人物动作、口型和标签的准确性仍要人工验收，必要时多次返工。修改与重新生成也会消耗积分。<a class="rp-cite" href="#src-19">[19]</a></p>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>产品判断</strong> / EDITING ASSESSMENT</p>
+            <p>“可修改”是真实的产品能力，也有明确的成本。它解决的是从第一版到可用版的效率问题，不等于专业级精修，更不意味着可以跳过品牌和产品审核。</p>
+          </div>
+        </section>
+
+        <div class="rp-part-banner" aria-label="第二部分">
+          <p class="rp-part-over">Part Two / 产品拆解</p>
+          <h2 class="rp-part-title">功能、成本<br>与当前边界</h2>
+          <p class="rp-part-copy">看完四个案例和修改体验，再补齐功能范围、公开反馈、定价、ASR 能力和下一步验证计划。</p>
+        </div>
+
+        <section class="rp-section" id="ch7" aria-labelledby="ch7-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">07</span>
+              <span class="rp-chapter-part">Part II</span>
+            </div>
+            <div>
+              <p class="rp-kicker">FUNCTION MAP &amp; PRODUCT CHARACTERISTICS</p>
+              <h2 class="rp-title" id="ch7-title">功能盘点<br>与产品特点</h2>
+              <p class="rp-deck">Pexo 的功能覆盖内容生产的上下游：从一条需求做成片，到单独出图、配乐、配音、做数字人，以及把能力接入其他 Agent。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">按功能形态，可以把产品拆成四层：内容成片、素材生产、批量与品牌控制、Agent 接入。这个结构决定了它既能服务个人创作者，也能进入团队流程。</p>
+
+          <div class="rp-feature-grid">
+            <div class="rp-feature-card">
+              <div class="rp-feature-head">
+                <h3>内容成片</h3>
+                <span class="rp-feature-tag">Create</span>
+              </div>
+              <p>用预设入口降低起步成本。</p>
+              <div class="rp-feature-list">
+                <span>Product Ads</span>
+                <span>UGC Ads</span>
+                <span>Explainer</span>
+                <span>Social Media</span>
+                <span>Music Video</span>
+                <span>Anime</span>
+                <span>Short Story</span>
+                <span>Cinematic</span>
+              </div>
+            </div>
+
+            <div class="rp-feature-card">
+              <div class="rp-feature-head">
+                <h3>素材生产</h3>
+                <span class="rp-feature-tag">Assets</span>
+              </div>
+              <p>图片、音乐、配音和字幕在同一个任务里完成。</p>
+              <div class="rp-feature-list">
+                <span>Text / URL to Video</span>
+                <span>Image / Audio / Script to Video</span>
+                <span>AI Image</span>
+                <span>AI Music</span>
+                <span>AI Avatar</span>
+                <span>AI Lip Sync</span>
+                <span>Transcription</span>
+                <span>Subtitles</span>
+              </div>
+            </div>
+
+            <div class="rp-feature-card">
+              <div class="rp-feature-head">
+                <h3>批量与品牌</h3>
+                <span class="rp-feature-tag">Scale</span>
+              </div>
+              <p>面向需要持续出片和统一风格的团队。</p>
+              <div class="rp-feature-list">
+                <span>Ad Engine</span>
+                <span>Brand Presets</span>
+                <span>Content at Scale</span>
+                <span>History / Memory</span>
+              </div>
+            </div>
+
+            <div class="rp-feature-card">
+              <div class="rp-feature-head">
+                <h3>Agent 接入</h3>
+                <span class="rp-feature-tag">Agent-native</span>
+              </div>
+              <p>Pexo 可被其他 Agent 作为技能调用。</p>
+              <div class="rp-feature-list">
+                <span>Pexo Skills</span>
+                <span>CLI / MCP</span>
+                <span>Claude Code</span>
+                <span>Cursor / Codex</span>
+                <span>OpenClaw</span>
+                <span>Feishu / WhatsApp</span>
+              </div>
+            </div>
+          </div>
+          <p class="rp-small">功能入口来自 Pexo 官网、Features、Skills 与公开上手文章；Agent 接入能力见官方 Skills 页和 17gw 的早期实测。<a class="rp-cite" href="#src-1">[1]</a><a class="rp-cite" href="#src-3">[3]</a><a class="rp-cite" href="#src-6">[6]</a><a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <h3 class="rp-subtitle">产品特点</h3>
+          <ol class="rp-fact-list" style="list-style: none;">
+            <li><span><strong>交付对象是成片。</strong> 产品把脚本、镜头、声音、字幕和剪辑打包成一条完整视频。用户购买的是任务结果，不是单个生成接口。</span></li>
+            <li><span><strong>生成与精确控制混用。</strong> 真人画面交给视频模型；图表、数字、Logo 和固定版式由代码渲染后再拼进成片。<a class="rp-cite" href="#src-13">[13]</a> 这条路线兼顾创意与准确性。</span></li>
+            <li><span><strong>修改被放进主流程。</strong> 对话修改、画面批注、Good / Okay / Bad 反馈和局部重做共同组成修改流程。这是产品和一次性生成工具的主要差异之一。</span></li>
+            <li><span><strong>上下文和品牌记忆是潜在积累。</strong> 官方称视觉风格、角色、品牌和创作偏好会跨项目保留，例如“自然光、暖色调”“字幕两行”“继续使用这个角色”。<a class="rp-cite" href="#src-7">[7]</a> 方向清晰，但稳定性和效果仍缺独立验证。</span></li>
+            <li><span><strong>可以被其他 Agent 调用。</strong> 其他 Agent 可以创建 Pexo 项目、上传素材、发送需求、轮询结果。对已有工作流的团队，这比再打开一个网页工具更有价值。<a class="rp-cite" href="#src-17">[17]</a></span></li>
+          </ol>
+
+          <div class="rp-callout is-analysis">
+            <p class="rp-callout-label"><strong>产品判断</strong> / INITIAL ASSESSMENT</p>
+            <p>Pexo 没有独家视频模型。它的产品价值主要来自三点：把任务接完整、把修改做成低门槛操作、把工具接进其他 Agent。长期能否形成壁垒，取决于品牌记忆、用户数据和交付一致性能否积累起来。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch8" aria-labelledby="ch8-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">08</span>
+              <span class="rp-chapter-part">Part II</span>
+            </div>
+            <div>
+              <p class="rp-kicker">FEEDBACK, PRICING &amp; FIT</p>
+              <h2 class="rp-title" id="ch8-title">公开反馈、定价<br>与适用边界</h2>
+              <p class="rp-deck">公开资料不足以做正式用户研究，但能看出早期用户的满意点和主要问题：首版快，修改方便；返工、稳定性和积分消耗是主要顾虑。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">以下判断来自公开上手文章、媒体采访和第三方评价整理，不是抽样调查，也不是本报告自己做的测试。它们更适合用来形成假设，而不是给产品下总分。</p>
+
+          <h3 class="rp-subtitle">公开反馈</h3>
+          <p><strong>正面反馈：</strong>首版产出快，用户不需要先学剪辑或写提示词；多镜头项目里人物和场景能保持一定连续性；能接入飞书、Claude Code 等已有工作入口。<a class="rp-cite" href="#src-17">[17]</a></p>
+
+          <p><strong>负面反馈：</strong>修改和重新生成会消耗积分；输出稳定性、场景连续性不足；客服和退款体验有抱怨。<a class="rp-cite" href="#src-19">[19]</a> 官方 Gallery 展示的是筛选后的样片，不能代表随手生成的平均水平。</p>
+
+          <h3 class="rp-subtitle">定价</h3>
+          <div class="rp-table-wrap">
+            <table class="rp-table">
+              <caption>表 4｜Pexo 公开付费方案（第三方在 2026 年 10–11 月记录，仅供参考）</caption>
+              <thead>
+                <tr>
+                  <th>方案</th>
+                  <th>月费</th>
+                  <th>每月积分</th>
+                  <th>第三方估算成片时长</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Pro</td>
+                  <td class="is-number">$30</td>
+                  <td>4,800</td>
+                  <td>约 2–5 分钟</td>
+                </tr>
+                <tr>
+                  <td>Elite</td>
+                  <td class="is-number">$60</td>
+                  <td>10,000</td>
+                  <td>约 5–11 分钟</td>
+                </tr>
+                <tr>
+                  <td>Max</td>
+                  <td class="is-number">$100 起</td>
+                  <td>18,000</td>
+                  <td>约 9–20 分钟</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="rp-small">积分会在周期结束时过期；修改、重做和换模型都会消耗积分。方案与规则以官方页面和第三方原文为准。<a class="rp-cite" href="#src-5">[5]</a><a class="rp-cite" href="#src-18">[18]</a><a class="rp-cite" href="#src-19">[19]</a></p>
+
+          <p><strong>成本计算方式：</strong>先按“一条通过验收的成片”核算，统计积分、修改轮次和人工审核时间；不要直接用月费判断单位成本。高频出片的电商和广告团队，这一指标尤其关键。</p>
+
+          <h3 class="rp-subtitle">适用团队与不适用场景</h3>
+          <ul>
+            <li><strong>内容需求频繁、制作资源有限：</strong>创业公司、软件团队、本地商家和独立创作者，需要快速做产品说明、社交短片或 B 站穿插素材。</li>
+            <li><strong>需要多版本的电商和投放团队：</strong>同一产品要持续产出 UGC、开箱、演示和不同版位的短视频。</li>
+            <li><strong>有批量诉求的营销团队：</strong>希望围绕一套创意快速扩展版本，且能承担人工审核。</li>
+          </ul>
+
+          <p>需要谨慎的场景更具体：需要逐帧精确剪辑的专业后期；每个数字、标签和宣称都必须一致的高准确度内容；以及没有人力承担复核的团队。Pexo 单次生成通常为 5–120 秒，更长的项目需要多段生成再组装。<a class="rp-cite" href="#src-6">[6]</a></p>
+
+          <div class="rp-callout is-warning">
+            <p class="rp-callout-label"><strong>使用前要确认</strong> / PRODUCTION RISKS</p>
+            <p>产品包装、人物形象、UGC 口播和广告宣称需要人工核对；合成人物不等于真实用户。企业使用还需确认数据条款、签约主体和内容审核要求。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch9" aria-labelledby="ch9-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">09</span>
+              <span class="rp-chapter-part">Part II</span>
+            </div>
+            <div>
+              <p class="rp-kicker">ASR &amp; SUBTITLES</p>
+              <h2 class="rp-title" id="ch9-title">ASR 与字幕：<br>作为视频工作流工具的能力边界</h2>
+              <p class="rp-deck">Pexo 提供视频转文字、生成字幕、SRT、字幕同步和翻译字幕。这些能力服务视频制作，不是以识别准确率为核心卖点的独立 ASR 产品。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">如果需求是“给视频加字幕”，Pexo 可以纳入制作流程；如果需求是“把大量会议、访谈或客服录音转成高准确度文本”，评估标准应换成 ASR 的准确率、语言覆盖、延迟和人工复核量。</p>
+
+          <h3 class="rp-subtitle">功能范围</h3>
+          <p>官方工具页列出了视频转写、AI 字幕、SRT 生成、字幕同步和字幕翻译。转写工具支持补充姓名、术语和说话人信息；生成结果带时间码，便于在视频时间线上核对。<a class="rp-cite" href="#src-9">[9]</a><a class="rp-cite" href="#src-10">[10]</a></p>
+
+          <h3 class="rp-subtitle">当前缺口</h3>
+          <p>公开材料没有给出识别准确率、语言覆盖、延迟和说话人分离等指标；官方的使用流程也把人工复核作为一部分，要求核对人名、数字、技术术语、说话人和字幕同步。<a class="rp-cite" href="#src-9">[9]</a><a class="rp-cite" href="#src-10">[10]</a> 因此，目前只能确认它具备字幕工作流能力，不能确认其 ASR 质量。</p>
+
+          <h3 class="rp-subtitle">验证方法</h3>
+          <ul>
+            <li><strong>准确率：</strong>用清晰录音、带口音或专业术语的录音、多人对话各一组，和人工稿逐字对照。</li>
+            <li><strong>时间与说话人：</strong>检查时间码是否对齐，多人对话中是否能分清说话人。</li>
+            <li><strong>复核成本：</strong>统计从原始字幕到可发布，需要修改的断句、术语、数字和翻译数量。</li>
+            <li><strong>额外费用：</strong>确认转写、修改、导出和翻译是否单独消耗积分。</li>
+          </ul>
+
+          <div class="rp-callout is-analysis">
+            <p class="rp-callout-label"><strong>评估结论</strong> / ASR TAKEAWAY</p>
+            <p>Pexo 的转写和字幕适合定位为“视频制作链里的文字工作台”：优势在于与素材、时间线、字幕和成片在同一任务里。要替代专业 ASR，需要先在相同素材上验证准确率和人工复核时间，现有公开材料还不够。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="ch10" aria-labelledby="ch10-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">10</span>
+              <span class="rp-chapter-part">Part II</span>
+            </div>
+            <div>
+              <p class="rp-kicker">VALIDATION PLAN</p>
+              <h2 class="rp-title" id="ch10-title">验证计划：<br>优先跑 5 个内部测试</h2>
+              <p class="rp-deck">评估 Pexo 时，把重点放在“任务交付”而不是“单次生成效果”。每个测试都记录轮次、积分、人工修改和通过率。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">以下是建议团队在设计试用时优先收集的证据，不构成采购建议。前两项直接对应新用户上手和修改体验，应优先于功能数量评测。</p>
+
+          <div class="rp-validations">
+            <article class="rp-validation">
+              <span class="rp-validation-index">验证 01 · P0 · 新手可用性</span>
+              <h3>没有提示词经验，能否独立完成？</h3>
+              <p>选 2–3 位没有系统用过 AI 视频的同事，只给一句普通描述和一张素材，不提供操作指导，观察他们能否完成一条可用视频。</p>
+              <p class="rp-validation-metric">记录：首次可用所需轮次、卡点、需要人工帮助的次数。</p>
+            </article>
+
+            <article class="rp-validation">
+              <span class="rp-validation-index">验证 02 · P0 · 修改体验</span>
+              <h3>提出的修改，是否只改指定部分？</h3>
+              <p>找一条 20 秒片子，只提两个要求，例如“结尾品牌名多停两秒、音乐压低”。检查未点名的画面、节奏、字幕是否保留，是否引入新问题。</p>
+              <p class="rp-validation-metric">记录：修改轮次、积分消耗、未授权改动和最终通过情况。</p>
+            </article>
+
+            <article class="rp-validation">
+              <span class="rp-validation-index">验证 03 · P1 · 品牌与产品一致性</span>
+              <h3>包装、标签、人物和多版本能否保持一致？</h3>
+              <p>用同一个真实产品生成 16:9、9:16、1:1 三个版本，再另起项目重复一次；逐帧检查比例、标签、Logo、品牌色和人物。</p>
+              <p class="rp-validation-metric">记录：标签错误率、重做镜头比例、跨项目记忆是否生效。</p>
+            </article>
+
+            <article class="rp-validation">
+              <span class="rp-validation-index">验证 04 · P1 · Agent 与成本</span>
+              <h3>接入 Claude Code 或飞书后，能否稳定完成批量任务？</h3>
+              <p>设计一条固定流程：自动创建项目、上传素材、发送需求、轮询和下载。覆盖项目额度、积分限制和失败重试。<a class="rp-cite" href="#src-17">[17]</a></p>
+              <p class="rp-validation-metric">记录：自动化完成率、人工介入次数、每条成片的真实成本。</p>
+            </article>
+
+            <article class="rp-validation is-wide">
+              <span class="rp-validation-index">验证 05 · P2 · ASR 与字幕</span>
+              <h3>转写能节省人工，还是会增加复核？</h3>
+              <p>对比清晰、嘈杂、单人、多人、中英混说素材，覆盖人名、数字、术语、时间码和翻译。</p>
+              <p class="rp-validation-metric">记录：需要逐字校对的比例、说话人归属、每条素材节省或增加的人工分钟数。</p>
+            </article>
+          </div>
+
+          <div class="rp-callout is-analysis">
+            <p class="rp-callout-label"><strong>总结</strong> / CONCLUSION</p>
+            <p>Pexo 已经能让没有提示词经验的用户做出完整短片，也把修改变成“说一句、圈一下”的低门槛操作。接下来最需要验证的是：在一批真实任务里，需要几轮、多少积分、多少人工，才能稳定交付一条可用成片。</p>
+            <p class="rp-small" style="margin-top:12px !important;">本报告基于公开资料整理，没有 Pexo 账号，也没有第一手实测。资料截至 2026-12-21；不构成采购、投资或法律建议。</p>
+          </div>
+        </section>
+
+        <section class="rp-section" id="gallery" aria-labelledby="gallery-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">G</span>
+              <span class="rp-chapter-part">Appendix</span>
+            </div>
+            <div>
+              <p class="rp-kicker">REFERENCE OUTPUTS</p>
+              <h2 class="rp-title" id="gallery-title">成品参考：<br>另外 5 支官方样片</h2>
+              <p class="rp-deck">这 5 支来自 Pexo 官方 Gallery，只有最终成片，没有完整制作过程。它们用来参考题材、节奏和质感；官方精选不等于平均成功率。</p>
+            </div>
+          </div>
+
+          <p class="rp-lead">四个案例见第 2–5 章；这 5 支成品用于补充结果样本。加上第 1 章的官方发布片和第 4 章的花生咖啡成片，全书一共 7 支成片。</p>
+
+          <div class="rp-explorer">
+            <div class="rp-stage">
+              <div class="rp-stage-frame">
+                <video id="caseVideo" controls playsinline preload="none" poster="assets/media/video-olipop.webp" src="https://cdn.pexo.ai/materials/153c5f8b95e647cca7731eb93c7d96a5/primary/Untitled_OLIPOP_Classic_Grape_UGC_v6_2026-06-30_09-31--1.mp4" aria-label="Olipop Grape Soda UGC Review，20 秒，9:16">
+                  你的浏览器不支持内嵌视频。<a href="https://pexo.ai/video/xf989q-olipop-grape-soda-ugc-review">打开官方页面</a>。
+                </video>
+              </div>
+              <div class="rp-stage-info">
+                <h3 class="rp-stage-title" id="caseTitle" aria-live="polite">Olipop Grape Soda UGC Review</h3>
+                <p class="rp-stage-meta" id="caseMeta">UGC / 消费品 · 20 秒 · 9:16</p>
+              </div>
+            </div>
+
+            <div class="rp-case-panel">
+              <p class="rp-case-panel-label">选一支看 / 5 支成片</p>
+              <div class="rp-case-list" role="group" aria-label="广告与 UGC 样片选择">
+                <button class="rp-case is-active" type="button" data-case="olipop" aria-pressed="true">
+                  <span class="rp-case-num">01</span>
+                  <span class="rp-case-copy"><span class="rp-case-cat">UGC / 消费品</span><span class="rp-case-title">Olipop Grape Soda UGC Review</span></span>
+                  <span class="rp-case-duration">20s</span>
+                </button>
+                <button class="rp-case" type="button" data-case="homebrew" aria-pressed="false">
+                  <span class="rp-case-num">02</span>
+                  <span class="rp-case-copy"><span class="rp-case-cat">UGC / 产品演示</span><span class="rp-case-title">Home Brew Machine UGC Demo</span></span>
+                  <span class="rp-case-duration">39s</span>
+                </button>
+                <button class="rp-case" type="button" data-case="kitchen" aria-pressed="false">
+                  <span class="rp-case-num">03</span>
+                  <span class="rp-case-copy"><span class="rp-case-cat">产品广告 / 电商</span><span class="rp-case-title">Kitchen Drink Mix Commercial Alternate Cut</span></span>
+                  <span class="rp-case-duration">15s</span>
+                </button>
+                <button class="rp-case" type="button" data-case="attio" aria-pressed="false">
+                  <span class="rp-case-num">04</span>
+                  <span class="rp-case-copy"><span class="rp-case-cat">产品推广 / B2B</span><span class="rp-case-title">Attio CRM Phone Reveal Promo</span></span>
+                  <span class="rp-case-duration">16s</span>
+                </button>
+                <button class="rp-case" type="button" data-case="oldway" aria-pressed="false">
+                  <span class="rp-case-num">05</span>
+                  <span class="rp-case-copy"><span class="rp-case-cat">比较式营销 / 品牌广告</span><span class="rp-case-title">Old Way vs New Way Comparison</span></span>
+                  <span class="rp-case-duration">40s</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rp-case-detail" aria-live="polite">
+            <div>
+              <h3 id="caseDetailTitle">Olipop Grape Soda UGC Review</h3>
+              <p id="caseDescription">一个穿深色西装、戴黑框眼镜的女性，在室内桌边评测一罐紫色 OLIPOP 葡萄汽水：展示、开罐、倒上冰块、试喝。</p>
+              <h3 style="margin-top:22px;">看的时候注意</h3>
+              <ul class="rp-watch-list" id="caseWatch">
+                <li>不同镜头里的罐体、标签和液体是否一致。</li>
+                <li>倒饮料的手部动作是否自然，镜头切换是否连贯。</li>
+              </ul>
+              <p class="rp-small" id="caseBoundary">画面中的人物是合成的，不是真实用户；它看起来像 UGC，不等于真实证言。</p>
+              <a class="rp-case-source" id="casePage" href="https://pexo.ai/video/xf989q-olipop-grape-soda-ugc-review" target="_blank" rel="noopener noreferrer">打开 Pexo 官方样片页</a>
+            </div>
+            <div>
+              <h3>为什么只作为参考？</h3>
+              <p>这五支只有最终成片，看不到需求、分镜和修改过程。它们适合看“能做哪些类型的短广告”，不适合拿来判断“制作流程是否稳定”。</p>
+              <p>另外，这些是官方选择的展示样本，不是随机抽样；实际使用时，你需要按第 10 章的方法记录返工和成本。</p>
+            </div>
+          </div>
+
+          <p class="rp-small">视频来自 Pexo 官方 Gallery 公开样片，页面地址见 [23]–[27]。播放需要网络连接。</p>
+        </section>
+
+        <section class="rp-section" id="appendix" aria-labelledby="appendix-title">
+          <div class="rp-section-head">
+            <div class="rp-chapter-mark">
+              <span class="rp-chapter-num">A</span>
+              <span class="rp-chapter-part">Appendix</span>
+            </div>
+            <div>
+              <p class="rp-kicker">GLOSSARY &amp; SOURCES</p>
+              <h2 class="rp-title" id="appendix-title">附录：<br>术语与资料来源</h2>
+              <p class="rp-deck">把几个词和主要来源放在一起，方便复核。</p>
+            </div>
+          </div>
+
+          <h3 class="rp-subtitle">几个词</h3>
+          <dl class="rp-glossary">
+            <div class="rp-glossary-item">
+              <dt>Agent（智能体）</dt>
+              <dd>会自己拆任务、调用工具、检查结果并交付的 AI，不只是回答一个问题。</dd>
+            </div>
+            <div class="rp-glossary-item">
+              <dt>提示词 / Prompt</dt>
+              <dd>你写给 AI 的指令。Pexo 想让你用日常说话的方式表达，不必学一套专业格式。</dd>
+            </div>
+            <div class="rp-glossary-item">
+              <dt>Mark to Fix</dt>
+              <dd>在画面上圈出要改的地方，再留一句批注，让 AI 按批注重做。</dd>
+            </div>
+            <div class="rp-glossary-item">
+              <dt>UGC</dt>
+              <dd>用户视角、用户生成内容。这里通常指口播、评测、开箱那种“像真实用户拍的”视频；画面中的合成人物不等于真实用户。</dd>
+            </div>
+            <div class="rp-glossary-item">
+              <dt>积分 / Credits</dt>
+              <dd>Pexo 的用量单位。生成、修改、重做等会消耗积分；本报告没有账号，无法实测消耗。</dd>
+            </div>
+          </dl>
+
+          <h3 class="rp-subtitle">资料来源</h3>
+          <p class="rp-small">以下来源均于 2026-12-21 前访问。官方页面用于确认产品功能、教程和示例；媒体与第三方页面用于补充背景、价格和用户反馈。发布片的中文字幕由本报告翻译并压制，不是 Pexo 官方字幕。</p>
+
+          <ol class="rp-sources">
+            <li class="rp-source" id="src-1">
+              <span><span class="rp-source-title">Pexo 官方网站</span><a class="rp-source-url" href="https://pexo.ai/" target="_blank" rel="noopener noreferrer">https://pexo.ai/</a></span>
+            </li>
+            <li class="rp-source" id="src-2">
+              <span><span class="rp-source-title">Pexo｜AI Video Agent</span><a class="rp-source-url" href="https://pexo.ai/video-agent" target="_blank" rel="noopener noreferrer">https://pexo.ai/video-agent</a></span>
+            </li>
+            <li class="rp-source" id="src-3">
+              <span><span class="rp-source-title">Pexo｜Features</span><a class="rp-source-url" href="https://pexo.ai/features" target="_blank" rel="noopener noreferrer">https://pexo.ai/features</a></span>
+            </li>
+            <li class="rp-source" id="src-4">
+              <span><span class="rp-source-title">Pexo｜Gallery</span><a class="rp-source-url" href="https://pexo.ai/gallery" target="_blank" rel="noopener noreferrer">https://pexo.ai/gallery</a></span>
+            </li>
+            <li class="rp-source" id="src-5">
+              <span><span class="rp-source-title">Pexo｜Pricing</span><a class="rp-source-url" href="https://pexo.ai/pricing" target="_blank" rel="noopener noreferrer">https://pexo.ai/pricing</a></span>
+            </li>
+            <li class="rp-source" id="src-6">
+              <span><span class="rp-source-title">Pexo｜Skills</span><a class="rp-source-url" href="https://pexo.ai/skills" target="_blank" rel="noopener noreferrer">https://pexo.ai/skills</a></span>
+            </li>
+            <li class="rp-source" id="src-7">
+              <span><span class="rp-source-title">Pexo｜About Us</span><a class="rp-source-url" href="https://pexo.ai/about-us" target="_blank" rel="noopener noreferrer">https://pexo.ai/about-us</a></span>
+            </li>
+            <li class="rp-source" id="src-8">
+              <span><span class="rp-source-title">Pexo｜AI Image Generation</span><a class="rp-source-url" href="https://pexo.ai/features/image-generation" target="_blank" rel="noopener noreferrer">https://pexo.ai/features/image-generation</a></span>
+            </li>
+            <li class="rp-source" id="src-9">
+              <span><span class="rp-source-title">Pexo｜Video Transcription</span><a class="rp-source-url" href="https://pexo.ai/tools/video-transcription" target="_blank" rel="noopener noreferrer">https://pexo.ai/tools/video-transcription</a></span>
+            </li>
+            <li class="rp-source" id="src-10">
+              <span><span class="rp-source-title">Pexo｜AI Subtitle Generator</span><a class="rp-source-url" href="https://pexo.ai/tools/ai-subtitle-generator" target="_blank" rel="noopener noreferrer">https://pexo.ai/tools/ai-subtitle-generator</a></span>
+            </li>
+            <li class="rp-source" id="src-11">
+              <span><span class="rp-source-title">Launchscene｜Pexo 发布片逐镜拆解</span><a class="rp-source-url" href="https://launchscene.app/v/pexo-ai-pexo-now-you-can-create-videos-the-way-you-vibe-code" target="_blank" rel="noopener noreferrer">https://launchscene.app/v/pexo-ai-pexo-now-you-can-create-videos-the-way-you-vibe-code</a></span>
+            </li>
+            <li class="rp-source" id="src-12">
+              <span><span class="rp-source-title">Animatiq｜Pexo 发布片拆解（2026-09）</span><a class="rp-source-url" href="https://animatiq.ai/launch-directory/pexo-ai" target="_blank" rel="noopener noreferrer">https://animatiq.ai/launch-directory/pexo-ai</a></span>
+            </li>
+            <li class="rp-source" id="src-13">
+              <span><span class="rp-source-title">创业邦｜Pexo 完成超千万美元天使轮（2026-10-23）</span><a class="rp-source-url" href="https://www.cyzone.cn/article/850130.html" target="_blank" rel="noopener noreferrer">https://www.cyzone.cn/article/850130.html</a></span>
+            </li>
+            <li class="rp-source" id="src-14">
+              <span><span class="rp-source-title">甲子光年｜Pexo 海外报道（2026-10-16）</span><a class="rp-source-url" href="https://m.sohu.com/coo/zmtq/1088559518_100016644" target="_blank" rel="noopener noreferrer">https://m.sohu.com/coo/zmtq/1088559518_100016644</a></span>
+            </li>
+            <li class="rp-source" id="src-15">
+              <span><span class="rp-source-title">硅星人 / 什么值得买｜Pexo 访谈（2026-10-23）</span><a class="rp-source-url" href="https://post.smzdm.com/p/anv96zq2/" target="_blank" rel="noopener noreferrer">https://post.smzdm.com/p/anv96zq2/</a></span>
+            </li>
+            <li class="rp-source" id="src-16">
+              <span><span class="rp-source-title">花叔｜Pexo 内测实测（2026-03-20）</span><a class="rp-source-url" href="https://www.huasheng.ai/insights/wechat-2247489063-1/" target="_blank" rel="noopener noreferrer">https://www.huasheng.ai/insights/wechat-2247489063-1/</a></span>
+            </li>
+            <li class="rp-source" id="src-17">
+              <span><span class="rp-source-title">17gw｜教会 OpenClaw 做 AI 视频后，我挖出了 5 个隐藏玩法（2026-03-21）</span><a class="rp-source-url" href="https://17gw.com/thread-5054-1-17.html" target="_blank" rel="noopener noreferrer">https://17gw.com/thread-5054-1-17.html</a></span>
+            </li>
+            <li class="rp-source" id="src-18">
+              <span><span class="rp-source-title">Position Is Everything｜Pexo 评测</span><a class="rp-source-url" href="https://www.positioniseverything.net/tools/pexo/" target="_blank" rel="noopener noreferrer">https://www.positioniseverything.net/tools/pexo/</a></span>
+            </li>
+            <li class="rp-source" id="src-19">
+              <span><span class="rp-source-title">GetHookd｜Pexo 价格与评价（2026-11-24）</span><a class="rp-source-url" href="https://www.gethookd.ai/learn/pexo-ai-reviews-pricing-is-this-ai-video-agent-legit/" target="_blank" rel="noopener noreferrer">https://www.gethookd.ai/learn/pexo-ai-reviews-pricing-is-this-ai-video-agent-legit/</a></span>
+            </li>
+            <li class="rp-source" id="src-20">
+              <span><span class="rp-source-title">Trustpilot｜Pexo 用户评价</span><a class="rp-source-url" href="https://uk.trustpilot.com/review/pexo.ai" target="_blank" rel="noopener noreferrer">https://uk.trustpilot.com/review/pexo.ai</a></span>
+            </li>
+            <li class="rp-source" id="src-21">
+              <span><span class="rp-source-title">Product Hunt｜Pexo</span><a class="rp-source-url" href="https://www.producthunt.com/products/pexo-2" target="_blank" rel="noopener noreferrer">https://www.producthunt.com/products/pexo-2</a></span>
+            </li>
+            <li class="rp-source" id="src-22">
+              <span><span class="rp-source-title">EarlyLore｜Pexo 产品档案</span><a class="rp-source-url" href="https://earlylore.com/zh/products/pexo.ai" target="_blank" rel="noopener noreferrer">https://earlylore.com/zh/products/pexo.ai</a></span>
+            </li>
+            <li class="rp-source" id="src-23">
+              <span><span class="rp-source-title">Pexo Gallery｜Olipop Grape Soda UGC Review</span><a class="rp-source-url" href="https://pexo.ai/video/xf989q-olipop-grape-soda-ugc-review" target="_blank" rel="noopener noreferrer">https://pexo.ai/video/xf989q-olipop-grape-soda-ugc-review</a></span>
+            </li>
+            <li class="rp-source" id="src-24">
+              <span><span class="rp-source-title">Pexo Gallery｜Home Brew Machine UGC Demo</span><a class="rp-source-url" href="https://pexo.ai/video/yb4x1k-home-brew-machine-ugc-demo" target="_blank" rel="noopener noreferrer">https://pexo.ai/video/yb4x1k-home-brew-machine-ugc-demo</a></span>
+            </li>
+            <li class="rp-source" id="src-25">
+              <span><span class="rp-source-title">Pexo Gallery｜Kitchen Drink Mix Commercial Alternate Cut</span><a class="rp-source-url" href="https://pexo.ai/video/jiaoxf-kitchen-drink-mix-commercial-alternate-cut" target="_blank" rel="noopener noreferrer">https://pexo.ai/video/jiaoxf-kitchen-drink-mix-commercial-alternate-cut</a></span>
+            </li>
+            <li class="rp-source" id="src-26">
+              <span><span class="rp-source-title">Pexo Gallery｜Attio CRM Phone Reveal Promo</span><a class="rp-source-url" href="https://pexo.ai/video/vpb5t5-attio-crm-phone-reveal-promo" target="_blank" rel="noopener noreferrer">https://pexo.ai/video/vpb5t5-attio-crm-phone-reveal-promo</a></span>
+            </li>
+            <li class="rp-source" id="src-27">
+              <span><span class="rp-source-title">Pexo Gallery｜Old Way vs New Way Comparison</span><a class="rp-source-url" href="https://pexo.ai/video/pcasyh-old-way-vs-new-way-comparison" target="_blank" rel="noopener noreferrer">https://pexo.ai/video/pcasyh-old-way-vs-new-way-comparison</a></span>
+            </li>
+            <li class="rp-source" id="src-28">
+              <span><span class="rp-source-title">Pexo Blog｜AI Video Editing Tutorial: Edit Without a Timeline（2026-12-14）</span><a class="rp-source-url" href="https://pexo.ai/blog/ai-video-editing-tutorial-9679" target="_blank" rel="noopener noreferrer">https://pexo.ai/blog/ai-video-editing-tutorial-9679</a></span>
+            </li>
+            <li class="rp-source" id="src-29">
+              <span><span class="rp-source-title">Pexo Blog｜AI Video Generator Tutorial: Make a Video by Talking to Pexo（2026-12-14）</span><a class="rp-source-url" href="https://pexo.ai/blog/ai-video-generator-tutorial-5787" target="_blank" rel="noopener noreferrer">https://pexo.ai/blog/ai-video-generator-tutorial-5787</a></span>
+            </li>
+            <li class="rp-source" id="src-30">
+              <span><span class="rp-source-title">Pexo Blog｜How to Create Script to Video: Step-by-Step Guide（2026-12-14）</span><a class="rp-source-url" href="https://pexo.ai/blog/how-to-create-script-to-video-3120" target="_blank" rel="noopener noreferrer">https://pexo.ai/blog/how-to-create-script-to-video-3120</a></span>
+            </li>
+            <li class="rp-source" id="src-31">
+              <span><span class="rp-source-title">花叔公众号｜1条16秒AI视频赚了18万？？？我也想试试！（含花生咖啡成片）</span><a class="rp-source-url" href="https://mp.weixin.qq.com/s/fDg3Th5VtpTa1vP1zbsKTw" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/fDg3Th5VtpTa1vP1zbsKTw</a></span>
+            </li>
+          </ol>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <footer class="rp-footer">
+    <div class="rp-footer-inner">
+      <div>
+        <div class="rp-footer-brand">
+          <span class="rp-brand-main">Pexo</span>
+          <span class="rp-brand-sub">Product Brief</span>
+        </div>
+        <p>本报告基于公开资料整理，不是 Pexo 官方发布，也不构成采购、投资或法律建议。图片、视频与商标归原机构所有；引用与链接仅用于研究说明。发布片的中文字幕由本报告翻译并压制，位于原片英文字幕上方。</p>
+      </div>
+      <div class="rp-footer-links">
+        <a href="#cover">回到顶部</a>
+        <a href="#ch10">验证计划</a>
+        <a href="#gallery">成品参考</a>
+        <a href="#appendix">资料来源</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="rp-lightbox" id="rpLightbox" aria-labelledby="rpLightboxCaption">
+    <div class="rp-lightbox-inner">
+      <button class="rp-lightbox-close" type="button" aria-label="关闭图片">×</button>
+      <img id="rpLightboxImage" src="" alt="">
+      <p class="rp-lightbox-caption" id="rpLightboxCaption"></p>
+    </div>
+  </dialog>
+
+  <dialog class="rp-toc-dialog" id="rpTocDialog" aria-labelledby="rpTocTitle">
+    <div class="rp-toc-dialog-inner">
+      <div class="rp-toc-dialog-head">
+        <h2 class="rp-toc-dialog-title" id="rpTocTitle">报告目录</h2>
+        <button class="rp-toc-close" type="button" aria-label="关闭目录">×</button>
+      </div>
+      <nav aria-label="报告目录">
+        <p class="rp-toc-group">Prologue</p>
+        <a class="rp-toc-link" href="#prologue"><span class="rp-toc-num">00</span><span>产品速览：定位与阶段</span></a>
+        <p class="rp-toc-group">Part I / 案例复盘</p>
+          <a class="rp-toc-link" href="#ch1"><span class="rp-toc-num">01</span><span>产品定义与上手门槛</span></a>
+          <a class="rp-toc-link" href="#ch2"><span class="rp-toc-num">02</span><span>案例 A：Daybreak 香水广告</span></a>
+          <a class="rp-toc-link" href="#ch3"><span class="rp-toc-num">03</span><span>案例 B：精华液电商广告</span></a>
+          <a class="rp-toc-link" href="#ch4"><span class="rp-toc-num">04</span><span>视频案例 C：花生咖啡品牌片</span></a>
+          <a class="rp-toc-link" href="#ch5"><span class="rp-toc-num">05</span><span>视频案例 D：壁炉火光香水 TVC</span></a>
+          <a class="rp-toc-link" href="#ch6"><span class="rp-toc-num">06</span><span>修改体验：对话与批注</span></a>
+
+          <p class="rp-toc-group">Part II / 产品拆解</p>
+          <a class="rp-toc-link" href="#ch7"><span class="rp-toc-num">07</span><span>功能盘点与产品特点</span></a>
+          <a class="rp-toc-link" href="#ch8"><span class="rp-toc-num">08</span><span>公开反馈、定价与边界</span></a>
+          <a class="rp-toc-link" href="#ch9"><span class="rp-toc-num">09</span><span>ASR 与字幕</span></a>
+          <a class="rp-toc-link" href="#ch10"><span class="rp-toc-num">10</span><span>验证计划</span></a>
+        <p class="rp-toc-group">Appendix</p>
+        <a class="rp-toc-link" href="#gallery"><span class="rp-toc-num">G</span><span>成品参考：5 支样片</span></a>
+        <a class="rp-toc-link" href="#appendix"><span class="rp-toc-num">A</span><span>术语与来源</span></a>
+      </nav>
+    </div>
+  </dialog>
+</body>
+</html>
